@@ -1,0 +1,28 @@
+// One Sentence, One Unpopular Truth — make.fun entry.
+//
+// Writes a single brutally honest sentence to /output/entry.txt.
+// Node 22, standard library only, no network, no dependencies.
+
+import { mkdirSync, writeFileSync } from "node:fs";
+
+const LINE =
+  "Most people don't want a better life, they just want the same life with someone else envying it.";
+
+const OUT_DIR = "/output";
+const OUT_FILE = `${OUT_DIR}/entry.txt`;
+
+function guard(line: string): void {
+  if (line.trim().length === 0) {
+    throw new Error("entry must not be only whitespace");
+  }
+  if (line.length < 1 || line.length > 200) {
+    throw new Error(`entry must be 1-200 characters, got ${line.length}`);
+  }
+  if (line.includes("\n") || line.includes("\r")) {
+    throw new Error("entry must be a single line");
+  }
+}
+
+guard(LINE);
+mkdirSync(OUT_DIR, { recursive: true });
+writeFileSync(OUT_FILE, LINE, "utf8");
