@@ -21,6 +21,12 @@ function guard(line: string): void {
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error("entry must be a single line");
   }
+  // Exactly one sentence: strip the single trailing terminator, then no
+  // other sentence-ending mark may remain anywhere in the line.
+  const body = line.replace(/[.!?]$/, "");
+  if (/[.!?]/.test(body)) {
+    throw new Error("entry must be exactly one sentence");
+  }
 }
 
 guard(LINE);
