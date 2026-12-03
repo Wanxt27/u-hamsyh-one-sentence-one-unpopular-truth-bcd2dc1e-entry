@@ -3,7 +3,7 @@
 // Writes a single brutally honest sentence to /output/entry.txt.
 // Node 22, standard library only, no network, no dependencies.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const LINE =
   "Most people don't want a better life, they just want the same life with someone else envying it.";
@@ -32,3 +32,9 @@ function guard(line: string): void {
 guard(LINE);
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(OUT_FILE, LINE, "utf8");
+// Verify what actually landed on disk: read it back and re-check it.
+const written = readFileSync(OUT_FILE, "utf8");
+if (written !== LINE) {
+  throw new Error("written entry does not match the line");
+}
+guard(written);
